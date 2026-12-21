@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maëlle Bilzic — Réalisatrice, vidéaste, photographe</title>
+  <meta name="claude:search" content="Portfolio one-page d'une réalisatrice, vidéaste et photographe, avec quatre univers visuels à basculer d'un bouton (studio noir et blanc, plan bleu, cyber olive, salle obscure). Grille fine, annotations reliées par des traits, objet 3D qui tourne avec le showreel, bande de photos défilante et galerie de carrés transparents qui lancent un extrait au survol et ouvrent le film dans un panneau latéral. Showreel, portfolio de film, interface HUD.">
+  <meta name="description" content="Portfolio de Maëlle Bilzic, réalisatrice, vidéaste et photographe : clips musicaux, courts-métrages, publicités et photographie.">
+  <meta property="og:title" content="Maëlle Bilzic — Réalisatrice, vidéaste, photographe">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/brand/monogramme-liquide-sombre.png" type="image/png">
+  <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23000' stroke-width='2'/%3E%3Crect x='12' y='12' width='8' height='8'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/tex-gyre-heros-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/azeret-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try{var r=localStorage.getItem("mb-reality");if(r)document.documentElement.dataset.reality=r}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#projets">Aller aux projets</a>
+
+  <!-- grille fixe de fond -->
+  <div class="grid-bg" aria-hidden="true">
+    <i class="gl v v1"></i><i class="gl v v2"></i><i class="gl v v3"></i>
+    <i class="gl h h1"></i><i class="gl h h2"></i>
+    <b class="cross" style="--x:16.666%;--y:33.333%"></b><b class="cross" style="--x:50%;--y:33.333%"></b><b class="cross" style="--x:83.333%;--y:33.333%"></b>
+    <b class="cross" style="--x:16.666%;--y:66.666%"></b><b class="cross" style="--x:50%;--y:66.666%"></b><b class="cross" style="--x:83.333%;--y:66.666%"></b>
+  </div>
+
+  <!-- barre du haut -->
+  <header class="top">
+    <p class="clock mono"><span class="dim" data-scr>Heure locale</span><span><span data-site-city>PAR</span> <time id="clock">--:--</time></span></p>
+    <div class="switch">
+      <button class="switch__btn mono" id="realityBtn" type="button" aria-label="Changer d'univers graphique"><span data-scr>Changer d'univers</span></button>
+      <svg class="globe" viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="12" rx="17" ry="10.5"/><ellipse cx="20" cy="12" rx="7" ry="10.5"/><line x1="3" y1="12" x2="37" y2="12"/><path d="M5.5 6.5h29M5.5 17.5h29"/></svg>
+      <span class="switch__name mono" id="realityName" aria-live="polite">01/04 Studio</span>
+    </div>
+    <div class="top__right">
+      <a class="brand mono" href="#top" data-site="name" data-scr>Maëlle Bilzic</a>
+      <button class="pill mono" type="button" data-open-contact>Contact</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section class="hero" id="top" aria-label="Accueil">
+      <!-- décors propres à chaque univers -->
+      <div class="decor decor--plan" aria-hidden="true"></div>
+      <svg class="decor decor--cyber" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor">
+          <circle cx="500" cy="520" r="250" stroke-width="1"/><circle cx="500" cy="520" r="330" stroke-width="0.6" stroke-dasharray="2 8"/>
+          <circle cx="500" cy="520" r="420" stroke-width="1"/><circle cx="500" cy="520" r="520" stroke-width="0.5" stroke-dasharray="40 14"/>
+          <path d="M80 140h160l40 40h120M920 860H760l-40-40H600M60 700h90v120h120M940 300h-80V180H740M500 0v100M500 900v100" stroke-width="0.8"/>
+        </g>
+      </svg>
+      <div class="decor decor--nuit" aria-hidden="true"><div class="vignette"></div></div>
+
+      <h1 class="headline display" id="headline" data-scr>Creating images, telling stories.</h1>
+
+      <figure class="reel" id="reel">
+        <button class="sr-only" type="button" id="reelOpen">Voir le showreel en grand</button>
+        <div class="tint"><video id="reelVideo" muted loop playsinline autoplay preload="auto"></video></div>
+        <canvas class="squares" id="squares" aria-hidden="true"></canvas>
+        <div class="rect" id="rect"><video id="rectVideo" playsinline loop preload="none"></video></div>
+        <span class="br br--tl"></span><span class="br br--tr"></span><span class="br br--bl"></span><span class="br br--br"></span>
+        <div class="plan-axis mono" aria-hidden="true"><span>0m</span><span>10m</span><span>20m</span><span>30m</span><span>40m</span><span>50m</span><span>60m</span><span>70m</span></div>
+        <span class="plan-tag" aria-hidden="true">Maëlle Bilzic</span>
+        <span class="plan-fig mono" id="planFig" aria-hidden="true">Fig. 01 — Caméra 35 mm</span>
+        <figcaption class="reel__cap mono"><span><span data-scr>Showreel</span> <span class="reel__hint" id="reelHint">· survolez l'objet, cliquez</span></span><span id="reelTc">00:00:00:00</span></figcaption>
+        <div class="rect-ui mono">
+          <button type="button" id="soundBtn" aria-pressed="false">Son : coupé</button>
+          <button type="button" id="backBtn">× Revenir à l'objet</button>
+        </div>
+      </figure>
+
+      <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+      <p class="callout mono" data-callout="0" data-node="top" data-scr></p>
+      <p class="callout mono" data-callout="1" data-node="left" data-scr></p>
+      <p class="callout mono" data-callout="2" data-node="bottom" data-scr></p>
+
+      <div class="card" data-callout="3" data-node="right">
+        <div class="card__head"><span class="mono card__name" data-site="name" data-scr>Maëlle Bilzic</span><span class="mono" id="cardYear">/26</span></div>
+        <p class="mono" data-scr id="cardRoles"></p>
+        <p class="mono" data-scr id="cardWhere"></p>
+      </div>
+
+      <!-- univers Plan : panneaux techniques -->
+      <div class="panel panel--instr only-plan" aria-hidden="true">
+        <div class="panel__bar mono"><span>Instruction</span><i>×</i></div>
+        <div class="panel__body">
+          <svg viewBox="0 0 200 170" class="schema">
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="8" y="8" width="184" height="118"/>
+              <rect x="58" y="44" width="70" height="42"/><rect x="128" y="54" width="28" height="22"/><circle cx="76" cy="36" r="10"/><circle cx="104" cy="34" r="12"/>
+              <path d="M93 86l-22 34M93 86l22 34M93 86v34"/><path d="M58 65h-16M42 60v10M128 65h40" stroke-dasharray="3 3"/>
+              <circle cx="114" cy="104" r="6"/><text x="111.5" y="107" font-size="7.5" fill="currentColor" stroke="none">1</text>
+              <path d="M114 98V86"/>
+            </g>
+            <text x="124" y="100" font-size="5.8" fill="currentColor" class="mono-svg">CLIQUEZ</text>
+            <text x="124" y="108" font-size="5.8" fill="currentColor" class="mono-svg">(VOIR LE SHOWREEL)</text>
+            <text x="12" y="120" font-size="6.5" fill="currentColor" class="mono-svg">48.8566 — 2.3522</text>
+            <g fill="none" stroke="currentColor" stroke-width="1"><path d="M8 146h40v-8h30M78 138v16h50M128 154h20v-12h44"/><circle cx="8" cy="146" r="3" fill="currentColor"/><circle cx="78" cy="138" r="3"/><circle cx="128" cy="154" r="3" fill="currentColor"/><rect x="150" y="134" width="22" height="16"/><path d="M152 134v-4M156 134v-4M160 134v-4M164 134v-4M168 134v-4M152 150v4M156 150v4M160 150v4M164 150v4M168 150v4"/></g>
+            <text x="8" y="166" font-size="6.5" fill="currentColor" class="mono-svg">BOBINE N°1</text>
+          </svg>
+        </div>
+      </div>
+      <div class="panel panel--inter only-plan" aria-hidden="true">
+        <div class="panel__bar mono"><span>Interactivité</span><i>×</i></div>
+        <div class="panel__body">
+          <p class="mono panel__coord">287351 — 826015</p>
+          <div class="mini"><video id="miniVideo" muted loop playsinline preload="none"></video><i></i><i></i><i></i><i></i></div>
+          <p class="mono panel__coord">672416 — 186241</p>
+          <p class="mono panel__lab">Intensité et rythme</p>
+          <div class="segs" id="segs"></div>
+        </div>
+      </div>
+      <div class="panel panel--global only-plan" aria-hidden="true">
+        <div class="panel__body panel__body--row">
+          <div class="vbars" id="vbars"><p class="mono">Global</p></div>
+          <div class="wave-box">
+            <svg viewBox="0 0 100 40" class="wave"><path d="M0 20h100M0 10h100M0 30h100M25 0v40M50 0v40M75 0v40" stroke="currentColor" stroke-width="0.3" fill="none"/><path id="wave" d="" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="0.8"/></svg>
+            <div class="lvl"><b class="mono" id="lvl">26</b><span class="mono">Niveau</span></div>
+            <p class="mono">Durée<br><span id="dur">00:00:00:00</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- univers Salle obscure : posemètre et réglages, calés sur la lumière du showreel -->
+      <div class="n-meter only-nuit" aria-hidden="true">
+        <p class="mono n-meter__t">Posemètre</p>
+        <ol class="mono" id="nMeter"><li data-s="1/1000">1000</li><li data-s="1/500">500</li><li data-s="1/250">250</li><li data-s="1/125">125</li><li data-s="1/60">60</li><li data-s="1/30">30</li><li data-s="1/15">15</li><li data-s="1/8">8</li><li data-s="1/4">4</li><li data-s="1/2">2</li><li data-s="1 s">1</li></ol>
+      </div>
+      <div class="n-exp only-nuit mono" aria-hidden="true">
+        <span>Ouverture <b>f/<i id="nF">2.8</i></b></span><span>Vitesse <b id="nS">1/125</b></span><span>Sensibilité <b>ISO 400</b></span><span>Focale <b>50 mm</b></span>
+      </div>
+
+      <!-- univers Cyber : ticket -->
+      <div class="ticket only-cyber" aria-hidden="true">
+        <p class="mono"><b data-site="name">Maëlle Bilzic</b><br>Cyber</p>
+        <div class="barcode"></div>
+        <p class="mono">MB-26 / Showreel</p>
+      </div>
+      <div class="hud only-cyber" aria-hidden="true"><p class="mono">MB-26 · Attention : SR</p><p class="mono hud__big">Showreel<br>Bienvenue</p><div class="barcode barcode--s"></div></div>
+
+      <div class="domains">
+        <p class="domains__title mono" data-scr>[ Ce que je fais ]</p>
+        <div class="domains__body">
+          <div class="meter" aria-hidden="true"><i class="meter__mark" id="logoSlot"><img class="logo-dark" src="assets/brand/embleme-sombre.png" alt=""><img class="logo-light" src="assets/brand/embleme-clair.png" alt=""><img class="logo-blue" src="assets/brand/embleme-bleu.png" alt=""></i><div class="meter__cells" id="meterCells"></div></div>
+          <ol class="domains__list mono" id="domains"></ol>
+        </div>
+      </div>
+
+      <aside class="about" id="about">
+        <div class="tab"><span class="mono" data-site="about.title" data-scr>Pas un studio, juste moi</span><button class="tab__x" type="button" aria-label="Réduire" id="aboutToggle">×</button></div>
+        <p class="about__text mono" data-site="about.text"></p>
+        <ul class="pills" id="heroSocials"></ul>
+      </aside>
+    </section>
+
+    <!-- BANDE (index des projets) -->
+    <section class="strip" aria-label="Galerie photo">
+      <p class="strip__label mono"><span data-site="photosTitle" data-scr>Index photo</span> <span id="stripCount"></span></p>
+      <div class="strip__track" id="strip"></div>
+    </section>
+
+    <!-- PROJETS -->
+    <section class="projects" id="projets" aria-labelledby="projTitle">
+      <header class="projects__head">
+        <h2 class="display" id="projTitle" data-site="galleryTitle" data-scr>Projets</h2>
+        <p class="mono">(<span data-site="galleryIntro" data-scr>Survolez pour voir, cliquez pour regarder</span>)</p>
+      </header>
+      <div class="field" id="field"></div>
+      <ul class="index mono" id="index"></ul>
+    </section>
+
+    <!-- PIED DE PAGE -->
+    <footer class="foot">
+      <button class="foot__cta display" type="button" data-open-contact data-site="contact.title" data-scr>Let's work together.</button>
+      <div class="foot__cols mono">
+        <div>
+          <p class="dim" data-scr>Écrire</p>
+          <a id="footMail" href="mailto:maellebilzic@gmail.com">maellebilzic@gmail.com</a>
+        </div>
+        <div>
+          <p class="dim" data-scr>Suivre</p>
+          <ul class="pills" id="footSocials"></ul>
+        </div>
+        <div>
+          <p class="dim" data-scr>Actuellement</p>
+          <p>À <span data-site="city">Paris</span>, France</p>
+          <p>© <span id="year"></span> <span data-site="name">Maëlle Bilzic</span></p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- PANNEAU PROJET -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="modal__veil" data-close></div>
+    <div class="modal__panel">
+      <div class="m-side">
+        <div class="m-side__top mono"><span id="mNum">01.</span><button class="xbox" type="button" data-close aria-label="Fermer">×</button></div>
+        <h2 class="m-title display" id="mTitle"></h2>
+        <p class="m-lead mono" id="mLead"></p>
+        <ul class="m-meta" id="mMeta"></ul>
+        <nav class="m-nav mono" aria-label="Autres projets">
+          <button type="button" id="prevBtn">← Précédent</button>
+          <button type="button" id="nextBtn">Suivant →</button>
+        </nav>
+      </div>
+      <div class="m-main">
+        <div class="m-media" id="mMedia"></div>
+        <div class="m-text">
+          <p class="m-text__title display" id="mTitle2"></p>
+          <p class="mono" id="mDesc"></p>
+          <p class="mono dim" id="mFoot"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANNEAU CONTACT -->
+  <div class="modal modal--contact" id="contact" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden>
+    <div class="modal__veil" data-close></div>
+    <div class="modal__panel">
+      <div class="m-side">
+        <div class="m-side__top mono"><span data-scr>Contact</span><button class="xbox" type="button" data-close aria-label="Fermer">×</button></div>
+        <h2 class="m-title display" id="cTitle" data-site="contact.title">Let's work together.</h2>
+        <p class="m-lead mono" data-site="contact.intro"></p>
+        <div class="c-links mono">
+          <a id="contactMail" href="mailto:maellebilzic@gmail.com">maellebilzic@gmail.com</a>
+          <a id="contactPhone" href="#" hidden></a>
+          <ul class="pills" id="contactSocials"></ul>
+        </div>
+      </div>
+      <div class="m-main">
+        <form class="form mono" id="contactForm" novalidate>
+          <div class="field-row"><label for="f-name">01. Nom et prénom</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field-row"><label for="f-email">02. Adresse e-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field-row"><label for="f-subject">03. Objet de la demande</label><input id="f-subject" name="subject" type="text" required></div>
+          <div class="field-row"><label for="f-message">04. Message</label><textarea id="f-message" name="message" rows="6" required></textarea></div>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form__foot">
+            <button class="send" type="submit"><span class="send__label">Envoyer</span><span class="send__bits" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+            <p class="form__status" id="formStatus" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="lens" id="lens" aria-hidden="true"><span class="lens__label mono" id="lensLabel"></span></div>
+  <!-- PHOTO EN GRAND -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en grand" hidden>
+    <button class="lightbox__veil" type="button" data-lb-close aria-label="Fermer" tabindex="-1"></button>
+    <figure class="lightbox__fig"><img id="lbImg" alt=""></figure>
+    <p class="lightbox__count mono" id="lbCount">01/10</p>
+    <button class="lightbox__nav lightbox__nav--prev mono" type="button" id="lbPrev" aria-label="Photo précédente">←</button>
+    <button class="lightbox__nav lightbox__nav--next mono" type="button" id="lbNext" aria-label="Photo suivante">→</button>
+    <button class="xbox lightbox__x" type="button" data-lb-close aria-label="Fermer">×</button>
+  </div>
+
+  <div class="sweep" id="sweep" aria-hidden="true"></div>
+  <div class="shift" id="shift" aria-hidden="true"></div>
+
+  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/hero3d.js"></script>
+  <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f-name,#f-email,#f-subject,#f-message').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
