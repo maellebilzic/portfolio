@@ -1,0 +1,199 @@
+# Configuration de l'espace de modification (Pages CMS : https://app.pagescms.org)
+# Ce fichier décrit les formulaires que vous voyez dans l'éditeur.
+ 
+media:
+  input: assets/media
+  output: assets/media
+ 
+content:
+  - name: projets
+    label: Projets
+    description: "Vos vidéos. Chaque fiche est un carré transparent de la galerie. L'ordre de la liste est l'ordre d'affichage : faites glisser une fiche pour la déplacer."
+    type: file
+    path: content/projects.json
+    list: true
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: category
+        label: Catégorie
+        type: string
+        description: "Par exemple : Clip musical, Court-métrage, Publicité, Photographie, Documentaire."
+      - name: year
+        label: Année
+        type: number
+      - name: description
+        label: Courte description
+        type: text
+        description: "Facultatif. Une ou deux phrases, affichées sous la vidéo en grand format."
+      - name: preview
+        label: Vidéo de prévisualisation (survol)
+        type: file
+        description: "MP4 court et muet, 5 à 8 secondes, idéalement moins de 3 Mo. Il se lance au survol du carré."
+      - name: thumbnail
+        label: Miniature
+        type: image
+        description: "Image JPG d'environ 1200 px de large. Elle teinte légèrement le carré au repos et s'affiche pendant le chargement."
+      - name: videoUrl
+        label: Lien de la vidéo principale (Vimeo ou YouTube)
+        type: string
+        description: "Recommandé pour les films longs : collez le lien de la vidéo (ex. https://vimeo.com/123456789). Il est prioritaire sur le fichier ci-dessous."
+      - name: video
+        label: Fichier de la vidéo principale (MP4)
+        type: file
+        description: "Alternative au lien : un MP4 de moins de 25 Mo. Au-delà, utilisez Vimeo ou YouTube."
+      - name: format
+        label: Format du carré
+        type: select
+        description: "Automatique suit la composition de la galerie. Choisissez un format pour l'imposer."
+        default: auto
+        options:
+          values:
+            - { value: auto, label: Automatique }
+            - { value: paysage, label: Paysage (16/9) }
+            - { value: carre, label: Carré }
+            - { value: portrait, label: Portrait (4/5) }
+      - name: hidden
+        label: Masquer ce projet
+        type: boolean
+        default: false
+        description: "Cochez pour retirer temporairement le projet du site sans le supprimer."
+ 
+  - name: photos
+    label: Galerie photo (index)
+    description: "Les photos de la bande « Index photo ». Un clic sur une photo l'affiche en grand, sans texte. Faites glisser pour réordonner."
+    type: file
+    path: content/photos.json
+    list: true
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        required: true
+        description: "JPG, environ 2000 px sur le grand côté, moins de 800 Ko."
+      - name: alt
+        label: Description pour l'accessibilité (facultatif)
+        type: string
+        description: "Jamais affichée à l'écran : lue par les lecteurs d'écran et par Google."
+ 
+  - name: textes
+    label: Textes et coordonnées
+    type: file
+    path: content/site.json
+    fields:
+      - name: name
+        label: Nom (affiché en grand)
+        type: string
+        required: true
+      - name: headline
+        label: Grande phrase d'accueil
+        type: string
+        description: "Affichée en grand en haut à gauche. Ex. : Creating images, telling stories."
+      - name: roles
+        label: Présentation
+        type: string
+        description: "Séparez les métiers par des points médians : Réalisatrice · Vidéaste · Photographe"
+      - name: logo
+        label: Logo (facultatif)
+        type: image
+        description: "Votre logo, affiché dans le cadre de « Ce que je fais ». Laissez vide pour garder le monogramme « mb » en chrome liquide."
+      - name: brandPhoto
+        label: Photo de l'identité (pochette du vinyle)
+        type: image
+        description: "Une de vos photos, carrée de préférence (2000 × 2000 px) : elle habille la pochette, le dos et l'étiquette du vinyle de l'univers 3. Idéalement un paysage avec un sujet au centre et du ciel en haut. Laissez vide pour garder l'image de démonstration."
+      - name: models
+        label: Modèles 3D (facultatif)
+        type: object
+        description: "Déposez un vrai modèle 3D (.glb) pour remplacer l'objet dessiné d'un univers. Il est centré et mis à l'échelle automatiquement. Laissez vide pour garder l'objet actuel."
+        fields:
+          - { name: studio, label: "Univers 1 · Studio (lunettes)", type: file }
+          - { name: plan, label: "Univers 2 · Plan (objets de cinéma)", type: file }
+          - { name: cyber, label: "Univers 3 · Cyber (vinyle)", type: file }
+          - { name: nuit, label: "Univers 4 · Salle obscure (appareil photo)", type: file }
+      - name: services
+        label: Ce que je fais (liste en bas à gauche de l'accueil)
+        type: string
+        list: { min: 1, max: 6 }
+        description: "Un domaine par ligne, dans l'ordre d'affichage. Faites glisser pour réordonner."
+      - name: photosTitle
+        label: Titre de la galerie photo
+        type: string
+      - name: showreel
+        label: Showreel de l'accueil
+        type: file
+        description: "MP4 muet de 10 à 20 secondes, en boucle. Il est projeté sur l'objet 3D qui tourne au centre de l'accueil (moins de 8 Mo)."
+      - name: showreelFull
+        label: Showreel complet (au clic)
+        type: file
+        description: "Le film entier, avec le son, qui se lance quand on clique sur l'objet. MP4 de moins de 20 Mo (sinon, demandez-moi de le compresser)."
+      - name: callouts
+        label: Annotations autour du showreel
+        type: string
+        list: { min: 4, max: 4 }
+        description: "4 courtes phrases. Les 3 premières sont reliées au showreel par un trait, la 4e apparaît dans l'encadré à droite."
+      - name: about
+        label: Encadré « à propos » (en bas à droite)
+        type: object
+        fields:
+          - name: title
+            label: Titre de l'onglet
+            type: string
+          - name: text
+            label: Texte
+            type: text
+      - name: city
+        label: Ville (avec l'heure locale en haut de page)
+        type: string
+      - name: galleryTitle
+        label: Titre de la galerie
+        type: string
+      - name: galleryIntro
+        label: Texte d'introduction de la galerie
+        type: text
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: title
+            label: Titre du panneau contact
+            type: string
+          - name: intro
+            label: Phrase d'invitation
+            type: text
+          - name: email
+            label: Adresse e-mail professionnelle
+            type: string
+          - name: phone
+            label: Téléphone (facultatif)
+            type: string
+          - name: web3formsKey
+            label: Clé Web3Forms
+            type: string
+            description: "Collez ici la clé reçue sur https://web3forms.com pour recevoir les messages du formulaire par e-mail."
+          - name: successMessage
+            label: Message affiché après l'envoi
+            type: string
+      - name: socials
+        label: Réseaux sociaux
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Nom affiché
+            type: string
+          - name: url
+            label: Lien
+            type: string
+      - name: seo
+        label: Référencement (Google)
+        type: object
+        fields:
+          - name: title
+            label: Titre de l'onglet
+            type: string
+          - name: description
+            label: Description pour les moteurs de recherche
+            type: text
+ 
